@@ -4,7 +4,7 @@
 
 > Educational SOC investigation on the LetsDefend training platform. All hosts and IPs are lab artifacts.
 
-**Review status:** Bounded mentor-assisted evidence review completed on September 25, 2026. Includes an [evidence register and two endpoint screenshots](SOC176-evidence.md). Authentication results and the platform's command-to-process associations were checked; attribution of those commands to the RDP session and the history of response actions remain unresolved. This is an assessed scope, not a claim of full forensic closure.
+**Review status:** Bounded second-pass evidence review completed on September 25, 2026. Includes an [evidence register and two endpoint screenshots](SOC176-evidence.md). Authentication results and the platform's command-to-process associations were checked; attribution of those commands to the RDP session and the history of response actions remain unresolved. This is an assessed scope, not a claim of full forensic closure.
 
 ---
 
@@ -24,7 +24,7 @@ The training scenario concerns repeated RDP authentication attempts from `218.92
 
 ## Investigation
 
-1. **Query.** In [Log Management](https://app.letsdefend.io/logmanagement/logs), apply Source Address contains `218.92.0.56` with All Time selected. Both result pages were reviewed during the mentor-assisted check.
+1. **Query.** In [Log Management](https://app.letsdefend.io/logmanagement/logs), apply Source Address contains `218.92.0.56` with All Time selected. Both result pages were reviewed during the second-pass check.
 2. **Separate network and authentication evidence.** The 30 results comprise 15 Firewall and 15 OS records. Firewall traffic to port 3389 does not establish whether authentication succeeded. The OS records contain 14 event 4625 failures and one event 4624 success.
 3. **Account correlation.** Failed account names are `sysadmin` (6), `admin` (3), `guest` (3), and `Matthew` (2). The successful account is `Matthew`. All reviewed results point to `172.16.17.148:3389`; this is the observed query scope, not proof that the source never contacted another asset.
 4. **Authentication evidence.** The following adjacent OS events establish the account, source, order and successful session type:

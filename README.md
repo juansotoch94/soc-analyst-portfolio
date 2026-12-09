@@ -9,10 +9,10 @@ Entry-level SOC and security support candidate in South Florida (Miami-Dade / Br
 
 | Project | What it shows | Type | Evidence |
 |---|---|---|---|
-| [Splunk authentication sequence detection](labs/splunk-auth-detection/README.md) | SPL that finds a successful logon after 3+ failures in 300 s for the same user, source and host. Eight test scenarios; a boundary test exposed a defect, which was corrected and re-verified. | Guided lab · synthetic data | Executable SPL, native CSV results, screenshots, reproduction steps |
+| [Splunk authentication sequence detection](labs/splunk-auth-detection/README.md) | SPL that finds a successful logon after 3+ failures in 300 s for the same user, source and host. Eight test scenarios; a boundary test exposed a defect, which was corrected and re-verified. | Lab · synthetic data | Executable SPL, native CSV results, screenshots, reproduction steps |
 | [RDP brute-force case (SOC176)](letsdefend-training/06-rdp-brute-force-account-compromise.md) | Authentication results, endpoint command associations and the limits of attributing activity to one session. | Simulated SOC alert · evidence reviewed | [Evidence register and endpoint screenshots](letsdefend-training/SOC176-evidence.md) |
-| [Ubuntu Server update recovery](labs/ubuntu-update-recovery/README.md) | Diagnosing an interrupted update with `dpkg --audit`, completing configuration and verifying packages, reboot and services. | Guided personal lab | Step-by-step recovery record with stated limits |
-| [Splunk data validation before detection](labs/splunk-auth-ingestion/README.md) | Checking event counts, unique IDs and UTC timestamps before trusting a search. | Guided lab · synthetic data | Queries, screenshots, observation files |
+| [Ubuntu Server update recovery](labs/ubuntu-update-recovery/README.md) | Diagnosing an interrupted update with `dpkg --audit`, completing configuration and verifying packages, reboot and services. | Personal lab | Step-by-step recovery record with stated limits |
+| [Splunk data validation before detection](labs/splunk-auth-ingestion/README.md) | Checking event counts, unique IDs and UTC timestamps before trusting a search. | Lab · synthetic data | Queries, screenshots, observation files |
 
 ## Skills and where to see them
 
@@ -48,7 +48,7 @@ Independent projects, each published with a case-file write-up and evidence: phi
 ## Scope and attribution
 
 - **This is training, not employment.** The investigations come from a training platform and the Splunk labs use synthetic data. Scenario identifiers are not presented as live threat intelligence.
-- **Guided work is labeled as guided.** Each lab README states what I did and what a mentor or AI assistant supplied or executed.
+- **Scope is stated per lab.** Each lab README has a Scope section listing what I ran and what was supplied or executed for me.
 - **Study drafts are not validated detections.** The [SPL examples](detections/README.md) and [Sigma drafts](detections/sigma-rules.md) have not been tested against ingested data or deployed. A Splunk certification is not a claim of deployment experience.
 - **Playbooks are educational outlines.** The [response playbooks](playbooks/README.md) assume containment actions would require an organization's authorization, evidence preservation and impact assessment.
 
@@ -59,7 +59,7 @@ This review qualifies stronger wording in the earlier reports and queries:
 
 - HTTP status codes and equal response sizes alone do not establish that SQL injection failed; blind or time-based behavior requires additional evidence. A platform training verdict should not be treated as a universal detection rule.
 - Command history shows commands were invoked; it does not by itself prove that protected files were read or data was exfiltrated. A payload-download domain is not automatically a command-and-control server.
-- The older RDP SPL study draft in `detections/` counts failures and successes without enforcing their order, a bounded time window or the same account. The separate [guided authentication lab](labs/splunk-auth-detection/README.md) now tests those conditions on synthetic data; it does not establish compromise or validate the other study drafts.
+- The older RDP SPL study draft in `detections/` counts failures and successes without enforcing their order, a bounded time window or the same account. The separate [authentication lab](labs/splunk-auth-detection/README.md) now tests those conditions on synthetic data; it does not establish compromise or validate the other study drafts.
 - Country and MFA error fields require identity-provider and user context. The current VPN example does not implement impossible-travel detection.
 - A suspicious download observed after an email does not establish causation or prove that internal accounts were compromised.
 

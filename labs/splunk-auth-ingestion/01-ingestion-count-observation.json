@@ -19,6 +19,6 @@
   "limitations": [
     "This verifies the event count and distinct event_id count for the filtered dataset.",
     "The exact ID set, other fields, timestamp equivalence and detection behavior have not yet been validated.",
-    "A guided execution does not demonstrate independent authorship or mastery of the query."
+    "Executing a supplied query does not demonstrate independent authorship or mastery of the query."
   ]
 }

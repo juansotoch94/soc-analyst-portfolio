@@ -2,7 +2,7 @@
   "observed_on": "2026-09-27",
   "executor": "Juan Soto, using the mentor-provided corrected query",
   "verification_method": "Mentor inspected all three result rows in the completed browser search and saved an unmodified screenshot. This is an observation record, not a native Splunk export.",
-  "query_file": "04-filter-failed-account-guided.spl",
+  "query_file": "04-filter-failed-account.spl",
   "time_range": "All time",
   "job_id": "1790533306.8606",
   "job_status": "Complete",
@@ -29,7 +29,7 @@
   "learner_prediction_before_execution": null,
   "limitations": [
     "The mentor supplied the corrected query and its expected count before execution.",
-    "This is a verified guided example, not evidence of an independent prediction or independent query construction.",
+    "This is a verified worked example, not evidence of an independent prediction or independent query construction.",
     "Authentication-sequence detection and its scenario tests remain pending."
   ]
 }

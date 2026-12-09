@@ -1,6 +1,6 @@
 # Splunk Cloud: validating authentication data before detection
 
-**Juan Soto · Guided lab · First milestone · September 2026**
+**Juan Soto · Lab · First milestone · September 2026**
 
 I imported a small synthetic authentication dataset into Splunk Cloud and ran checks on event counts, unique IDs and timestamps. I then filtered failed and successful sign-ins for one account. This milestone documents the ingestion work completed on September 27; the broader detection project is still in progress.
 
@@ -10,20 +10,20 @@ I imported a small synthetic authentication dataset into Splunk Cloud and ran ch
 |---|---|---|
 | Ingested events and distinct event IDs | 32 events / 32 distinct IDs | [Query 01](01-ingestion-count.spl), [screenshot](01-ingestion-count-2026-09-27.png) |
 | Event time compared with the input UTC timestamp | 32 parsed timestamps / 32 equal to `_time` | [Query 03](03-validate-timestamps.spl), [screenshot](03-timestamp-validation-2026-09-27.png) |
-| Failed sign-ins for `labuser-a` | 3 events, IDs 1–3 | [Query 04](04-filter-failed-account-guided.spl), [observation](04-failed-account-filter-observation.json) |
-| Successful sign-ins for the same account | 1 event, ID 4 | [Query 05](05-filter-success-account-assisted.spl), [observation](05-success-account-filter-observation.json) |
+| Failed sign-ins for `labuser-a` | 3 events, IDs 1–3 | [Query 04](04-filter-failed-account.spl), [observation](04-failed-account-filter-observation.json) |
+| Successful sign-ins for the same account | 1 event, ID 4 | [Query 05](05-filter-success-account.spl), [observation](05-success-account-filter-observation.json) |
 
-The screenshots show actual Splunk searches. The observation JSON files are mentor transcriptions of results seen in the completed search jobs, **not native Splunk exports**. Only local file references were adjusted for this public folder. They retain their original observation date and describe what had and had not been verified at that point.
+The screenshots show actual Splunk searches. The observation JSON files are Codex transcriptions of results seen in the completed search jobs, **not native Splunk exports**. Only local file references were adjusted for this public folder. They retain their original observation date and describe what had and had not been verified at that point.
 
 ![32 events and 32 distinct event IDs](01-ingestion-count-2026-09-27.png)
 
 ![All 32 event times match their input UTC timestamps](03-timestamp-validation-2026-09-27.png)
 
-## My contribution and assistance
+## Scope
 
-I performed the upload and ran the searches with step-by-step guidance. For the account filter, I proposed changing event code `4625` to `4624` and predicted one result; the search returned event ID 4. I received help placing the filter correctly in SPL.
+I performed the upload and ran the searches step by step. For the account filter, I proposed changing event code `4625` to `4624` and predicted one result; the search returned event ID 4. The filter's placement in the SPL was supplied.
 
-Codex supplied the synthetic fixture, initial queries and explanations, and helped verify and document the results. This is evidence of guided execution, not independent authorship of a detection or professional SOC experience.
+Codex supplied the synthetic fixture, initial queries and explanations, and helped verify and document the results. This shows that I executed and checked the searches; it is not independent authorship of a detection or professional SOC experience.
 
 ## Reproduce this milestone
 

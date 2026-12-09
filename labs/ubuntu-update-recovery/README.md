@@ -1,6 +1,6 @@
 # Ubuntu Server: interrupted update recovery
 
-October 8, 2026 | Guided personal lab | Juan Soto
+October 8, 2026 | Personal lab | Juan Soto
 
 ## Scope
 
@@ -8,7 +8,7 @@ I installed Ubuntu Server in VirtualBox on a Windows laptop, using 4 GB RAM, 2 v
 
 ## Problem
 
-During an update, progress remained at initramfs generation. The SSH session closed and the VM console stopped responding. An orderly shutdown attempt did not succeed; I powered off the VM with guidance. A copy of the virtual disk and configuration was preserved before recovery, with matching SHA-256 hashes for the disk copy. The freeze cause remains unknown.
+During an update, progress remained at initramfs generation. The SSH session closed and the VM console stopped responding. An orderly shutdown attempt did not succeed; I powered off the VM. A copy of the virtual disk and configuration was preserved before recovery, with matching SHA-256 hashes for the disk copy. The freeze cause remains unknown.
 
 ## Recovery record
 
@@ -24,15 +24,15 @@ The following is a reconstruction from session screenshots and my reported resul
 | `sudo reboot` | Login succeeded after reboot |
 | `systemctl --failed --no-pager` | 0 loaded units listed, reported from the console |
 
-One guided command, `sudo apt check`, was rejected as an invalid operation. I then used `sudo apt-get check` successfully.
+One suggested command, `sudo apt check`, was rejected as an invalid operation. I then used `sudo apt-get check` successfully.
 
 ## Interpretation and limits
 
 The checks support basic recovery of package configuration, dependency consistency, boot and failed-unit status at that time. They do not prove the original freeze cause was fixed, that every available update was installed, or that the system is stable under prolonged load. The backup preserves the interrupted state, not a verified clean baseline.
 
-## My work and assistance
+## Scope
 
-I performed the installation, console commands and recovery checks with step-by-step AI mentor guidance. The mentor helped interpret results, preserve the disk backup and draft this record. This is guided practice, not an independent troubleshooting claim. Original screenshots and backup verification records remain private; no raw logs or screenshots are bundled with this public note.
+I performed the installation, console commands and recovery checks. The commands were suggested step by step by an AI tool, which also helped interpret results, preserve the disk backup and draft this record. This is practice, not an independent troubleshooting claim. Original screenshots and backup verification records remain private; no raw logs or screenshots are bundled with this public note.
 
 ## What I learned
 

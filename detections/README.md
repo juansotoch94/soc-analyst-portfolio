@@ -1,6 +1,6 @@
 # Detection Engineering — Splunk (SPL)
 
-Illustrative SPL examples associated with my [training write-ups](..). The [guided authentication lab](../labs/splunk-auth-detection/README.md) provides executed searches, native result CSVs and screenshots for the RDP sequence entry below. The remaining snippets require separate validation before use.
+Illustrative SPL examples associated with my [training write-ups](..). The [authentication lab](../labs/splunk-auth-detection/README.md) provides executed searches, native result CSVs and screenshots for the RDP sequence entry below. The remaining snippets require separate validation before use.
 
 > The tested lab uses synthetic normalized JSON. It does not validate native Windows collection or deployment. Other examples reference common sourcetypes; their fields and behavior must be checked against the actual data source.
 
@@ -88,13 +88,13 @@ index=edr sourcetype=Sysmon EventCode=1 host=<dest_host>
 
 ## 5. Successful authentication after repeated failures — tested synthetic lab
 
-**Current evidence:** [Guided Splunk lab and reproduction steps](../labs/splunk-auth-detection/README.md) · [Tested SPL](../labs/splunk-auth-detection/12-detect-success-whole-seconds.spl) · [Native result CSV](../labs/splunk-auth-detection/12-corrected-detection-results-2026-09-28.csv).
+**Current evidence:** [Splunk lab and reproduction steps](../labs/splunk-auth-detection/README.md) · [Tested SPL](../labs/splunk-auth-detection/12-detect-success-whole-seconds.spl) · [Native result CSV](../labs/splunk-auth-detection/12-corrected-detection-results-2026-09-28.csv).
 
 This entry supersedes the earlier aggregate query. That query counted failures and successes together using `stats`, grouped only by source IP and destination, and collected account names with `values(Account_Name)`. It could combine different accounts and did not establish failures before success. Its calculated `window_min` described the overall span without enforcing a time window. A success count did not demonstrate a successful brute-force attack.
 
 **Tested behavior:** on 32 synthetic normalized authentication events, query 12 returns successful events preceded by at least three failures for the same `user`, `src_ip` and `dest_host` within the preceding 300 seconds. Only success IDs **4 and 32** matched, with three prior failures each. The threshold of three is a lab parameter, replacing the untested threshold of ten in the old example.
 
-Juan ran the guided searches and three boundary controls, including a correction; the mentor supplied the fixture/SPL and ran the final regression against all eight scenario expectations. The failed initial boundary control is preserved in the lab. Matching fixture expectations is not a production accuracy score.
+Juan ran the searches and three boundary controls, including a correction; the fixture and SPL were supplied, and Codex ran the final regression against all eight scenario expectations. The failed initial boundary control is preserved in the lab. Matching fixture expectations is not a production accuracy score.
 
 **Timing limit:** the tested implementation uses `time_window=301s` to implement the inclusive 300-second contract for this fixture's whole-second timestamps. Fractional timestamps require different logic and additional tests. See the [boundary findings](../labs/splunk-auth-detection/README.md#boundary-defect-and-correction).
 
@@ -138,4 +138,4 @@ index=vpn (action=success OR action="Incorrect OTP*" OR action=failure)
 
 ---
 
-*These examples accompany training case studies. The RDP lab records its executed tests and assistance; the other snippets require separate validation.*
+*These examples accompany training case studies. The RDP lab records its executed tests and scope; the other snippets require separate validation.*

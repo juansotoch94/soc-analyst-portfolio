@@ -1,6 +1,6 @@
 # Splunk authentication sequence detection
 
-**Juan Soto | Guided Splunk Cloud lab | Synthetic data**
+**Juan Soto | Splunk Cloud lab | Synthetic data**
 
 I tested an SPL query that finds successful RDP-style authentications preceded by at least three failures for the same user, source IP and destination within 300 seconds. The 32-event dataset covers eight scenarios, including events that must not be combined and an authorized sequence that still matches the rule.
 
@@ -8,9 +8,9 @@ I tested an SPL query that finds successful RDP-style authentications preceded b
 
 This is a detection search with reproducible lab evidence. No scheduled alert, production deployment or confirmed compromise is claimed.
 
-## My work and assistance
+## Scope
 
-I uploaded the data, validated counts and UTC timestamps, ran guided searches, changed the time window, executed the boundary correction and explained grouping, results and investigation limits. I also ran the volume summary, selected its bar chart, and saved and opened the report. Codex supplied the synthetic fixture, SPL, expected tests and mentoring; it compared the outputs, executed the final detection regression and adjusted the chart's axis and value labels. Documentation and evidence capture were assisted. The final regression screenshot below is mentor-executed; my baseline and boundary runs are linked separately.
+I uploaded the data, validated counts and UTC timestamps, ran the searches, changed the time window, executed the boundary correction and explained grouping, results and investigation limits. I also ran the volume summary, selected its bar chart, and saved and opened the report. Codex supplied the synthetic fixture, SPL and expected tests; it compared the outputs, executed the final detection regression and adjusted the chart's axis and value labels. Codex also helped with documentation and evidence capture. The final regression screenshot below is from the Codex-executed run; my baseline and boundary runs are linked separately.
 
 The earlier [ingestion milestone](../splunk-auth-ingestion/README.md) contains the upload and field-validation evidence. The detection and boundary searches were executed on September 28, 2026; explanation, packaging and the volume report followed on September 30.
 
@@ -23,7 +23,7 @@ The earlier [ingestion milestone](../splunk-auth-ingestion/README.md) contains t
 | 4 | labuser-a | 198.51.100.10 | LAB-WIN01 | 3 |
 | 32 | labuser-h | 198.51.100.17 | LAB-WIN01 | 3 |
 
-![Corrected detection results from the mentor-executed regression](12-corrected-detection-2026-09-28.png)
+![Corrected detection results from the Codex-executed regression](12-corrected-detection-2026-09-28.png)
 
 The query filters synthetic 4624/4625 events with logon type 10, sorts chronologically, counts preceding failures by `user src_ip dest_host`, and returns qualifying successes. The result table is a starting point for investigation; surrounding events remain available in the source data.
 
@@ -58,7 +58,7 @@ The [expected-results file](expected-results.json) preserves the original expect
 
 The contract includes failures exactly 300 seconds before success and excludes failures at 301 seconds or tied with the success timestamp. My run of [the original boundary query](10-time-boundary-controls.spl) returned 2/no for all three controls. The exactly-300-second case should have returned 3/si.
 
-The mentor identified the mismatch in the supplied query. I ran [the corrected controls](11-time-boundary-whole-seconds-candidate.spl), changing `time_window=300s` to `301s` for this whole-second fixture:
+Codex identified the mismatch in the supplied query. I ran [the corrected controls](11-time-boundary-whole-seconds-candidate.spl), changing `time_window=300s` to `301s` for this whole-second fixture:
 
 | Control | Expected | Initial actual | Corrected actual |
 |---|---|---|---|
@@ -72,7 +72,7 @@ The mentor identified the mismatch in the supplied query. I ran [the corrected c
 
 For integer-second event ages, less than 301 seconds implements the intended inclusive 300-second boundary in these observed controls. **This correction does not support fractional timestamps:** an age of 300.5 seconds would be outside the contract but could enter a 301-second window. Tied timestamps are ordered with successes before failures to exclude simultaneous failures.
 
-The [original detection](08-detect-success-after-failures.spl) and failed control are retained. The mentor reran the corrected detection on the original 32 events; IDs 4 and 32 remained the only matches. The [60-second variant](09-detect-success-after-failures-60s.spl), which I ran with the threshold still at three, returned no matches. My initial prediction of two was corrected with guidance before that run.
+The [original detection](08-detect-success-after-failures.spl) and failed control are retained. Codex reran the corrected detection on the original 32 events; IDs 4 and 32 remained the only matches. The [60-second variant](09-detect-success-after-failures-60s.spl), which I ran with the threshold still at three, returned no matches. My initial prediction of two was wrong and was corrected before that run.
 
 ## Why a match is not proof of compromise
 

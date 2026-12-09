@@ -2,7 +2,7 @@
 
 **Source:** LetsDefend training environment, SOC176 / Event ID 234. **Reviewed:** September 25, 2026. **Host:** Matthew / 172.16.17.148.
 
-This is a mentor-assisted review of Juan Soto's previously completed simulation. Juan identified the `whoami` observation and explained the group-membership query. The mentor verified fields, captured the two screenshots below and helped prepare the report. This register contains selected UI transcriptions and screenshots, not a complete raw-log export or evidence of production SOC employment.
+This is a second-pass review of Juan Soto's previously completed simulation. Juan identified the `whoami` observation and explained the group-membership query. Codex verified fields, captured the two screenshots below and helped prepare the report. This register contains selected UI transcriptions and screenshots, not a complete raw-log export or evidence of production SOC employment.
 
 ## E1 — Search scope and authentication records
 
