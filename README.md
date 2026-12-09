@@ -2,7 +2,7 @@
 
 Entry-level SOC and security support candidate in South Florida (Miami-Dade / Broward, or remote from Florida). Available for any shift. English and Spanish.
 
-**Certifications:** CompTIA Security+ · Blue Team Level 1 (BTL1) · Splunk Core Certified Power User · Fortinet FCF
+**Certifications:** CompTIA CySA+ · CompTIA Security+ · Blue Team Level 1 (BTL1) · Splunk Core Certified Power User · Fortinet FCF
 [Verified credentials](https://www.credly.com/users/juan-soto.7417c7d2) · [LinkedIn](https://www.linkedin.com/in/juan-soto-693761196/) · [LetsDefend training profile](https://app.letsdefend.io/user/Abbyroad)
 
 ## Featured work
